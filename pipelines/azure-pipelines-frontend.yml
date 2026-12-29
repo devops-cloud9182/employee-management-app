@@ -9,6 +9,7 @@ trigger:
   paths:
     include:
       - frontend/**
+      - pipelines/azure-pipelines-frontend.yml
 
 pr:
   branches:
