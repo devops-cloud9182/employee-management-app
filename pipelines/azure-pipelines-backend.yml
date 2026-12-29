@@ -31,9 +31,10 @@ stages:
       vmImage: ubuntu-latest
     steps:
     - task: Docker@2
-      displayName: Build an image
       inputs:
-        command: build
-        dockerfile: '$(Build.SourcesDirectory)/backend/Dockerfile'
-        tags: |
-          $(tag)
+        containerRegistry: 'sc-acr-employee-devsecops'
+        repository: 'employee-backend'
+        command: 'buildAndPush'
+        Dockerfile: '$(Build.SourcesDirectory)/backend/Dockerfile'
+        buildContext: '$(Build.SourcesDirectory)/backend'
+        tags: '$(Build.SourceVersion)'
